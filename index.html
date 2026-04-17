@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tofepo Tech</title>
+    <link rel="icon" type="image/png" href="assets/images/tofepo_tech_w_back.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Space+Grotesk:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d0f12;
+            --panel-color: #1a1d23;
+            --accent-green: #4ade80;
+            --accent-cyan: #22d3ee;
+            --border-metal: #334155;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #e2e8f0;
+            font-family: 'Space Grotesk', sans-serif;
+            background-image:
+                radial-gradient(circle at 2px 2px, #1e293b 1px, transparent 0);
+            background-size: 40px 40px;
+            overflow-x: hidden;
+        }
+
+        .pixel-font {
+            font-family: 'VT323', monospace;
+        }
+
+        /* Efeito CRT Scanline Global sutil */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%);
+            z-index: 9999;
+            background-size: 100% 4px;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .lab-card {
+            background: var(--panel-color);
+            border: 2px solid var(--border-metal);
+            box-shadow: 4px 4px 0px #000;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lab-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--accent-cyan);
+        }
+
+        /* Moldura Octogonal Cyberpunk para a foto */
+        .profile-frame {
+            background: var(--panel-color);
+            border: 2px solid var(--accent-cyan);
+            padding: 4px;
+            /* Cria o corte octogonal nas pontas */
+            clip-path: polygon(15% 0%, 85% 0%, 100% 15%, 100% 85%, 85% 100%, 15% 100%, 0% 85%, 0% 15%);
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+            animation: profile-pulse 4s infinite;
+        }
+
+        @keyframes profile-pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+                border-color: var(--accent-cyan);
+            }
+
+            50% {
+                box-shadow: 0 0 25px rgba(34, 211, 238, 0.6);
+                border-color: #fff;
+            }
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Garante que a foto siga o corte da moldura */
+            clip-path: polygon(15% 0%, 85% 0%, 100% 15%, 100% 85%, 85% 100%, 15% 100%, 0% 85%, 0% 15%);
+            filter: grayscale(30%) contrast(110%);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--accent-green);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body class="text-gray-200 p-6">
+
+    <header class="max-w-4xl mx-auto mb-12 relative">
+        <div class="lab-card p-6 border-l-8 border-l-cyan-500 bg-slate-900/80 backdrop-blur-sm">
+
+            <div class="flex items-center justify-between mb-6 border-b border-slate-700 pb-2">
+                <div class="flex gap-2">
+                    <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                    <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                </div>
+                <div class="pixel-font text-sm text-slate-500 uppercase tracking-widest flex items-center gap-2">
+                    <span class="status-dot"></span>
+                    SYSTEM STATUS: <span class="text-green-400">ONLINE</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-6">
+
+                <div class="flex-shrink-0 w-32 h-32 md:w-40 md:h-40 profile-frame">
+                    <img src="assets/images/tofepo_tech.png" alt="Retrato de Tofepo" class="profile-photo" />
+                </div>
+
+                <div class="flex-grow text-center md:text-left">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-1 tracking-tight">
+                        Desenvolvimento de Software <span class="text-cyan-400 animate-pulse">&</span> Consultoria
+                    </h1>
+                    <p class="pixel-font text-xl text-cyan-500 mb-4 tracking-wider">Tofepo Tech</p>
+
+                    <p
+                        class="text-sm md:text-base text-slate-400 leading-relaxed italic border-t md:border-t-0 md:border-l-2 border-slate-700 pt-4 md:pt-0 md:pl-4">
+                        Seu parceiro tecnológico para todas as horas! Oferecemos um leque de serviços, desde o
+                        desenvolvimento de software até a consultoria especializada e o suporte técnico para seus
+                        dispositivos. Conte com a nossa experiência para alcançar seus objetivos.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+
+
+    <main class="max-w-6xl mx-auto px-4 pb-20">
+
+        <div class="grid md:grid-cols-3 gap-6 mb-16">
+            <div class="lab-card p-6 border-t-4 border-t-cyan-500">
+                <div class="pixel-font text-cyan-400 text-2xl mb-2 flex items-center gap-2">
+                    <span>[01]</span> DESENVOLVIMENTO
+                </div>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Invista em desenvolvimento de software que acompanha o crescimento da sua empresa, oferecendo
+                    flexibilidade e adaptabilidade.
+                </p>
+            </div>
+
+            <div class="lab-card p-6 border-t-4 border-t-purple-500">
+                <div class="pixel-font text-purple-400 text-2xl mb-2 flex items-center gap-2">
+                    <span>[02]</span> ESTRATÉGIA
+                </div>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Reconhecemos a complexidade do mercado. Projetada para otimizar sua empresa até a identificação de
+                    oportunidades.
+                </p>
+            </div>
+
+            <div class="lab-card p-6 border-t-4 border-t-emerald-500">
+                <div class="pixel-font text-emerald-400 text-2xl mb-2 flex items-center gap-2">
+                    <span>[03]</span> TREINAMENTO
+                </div>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Investir no conhecimento da sua equipe é importante para o crescimento. Oferecemos programas de
+                    treinamento abrangentes.
+                </p>
+            </div>
+        </div>
+
+        <div class="space-y-8">
+            <h2
+                class="pixel-font text-3xl text-slate-500 uppercase tracking-widest border-b border-slate-800 pb-2 mb-8">
+                > Executing_Services.sh
+            </h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="lab-card p-1 group">
+                    <div class="bg-slate-900/50 p-6 h-full">
+                        <h3 class="pixel-font text-2xl text-cyan-400 mb-4 group-hover:animate-pulse">_MINI_AUTOMAÇÕES
+                        </h3>
+                        <ul class="space-y-4 text-sm font-light">
+                            <li class="flex gap-2">
+                                <span class="text-cyan-500">></span>
+                                <span class="text-slate-400"><b class="text-slate-200">Bots de Coleta/Scraping:</b>
+                                    Coleta de dados em sites,
+                                    redes sociais ou APIs com organização automatizada.</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="text-cyan-500">></span>
+                                <span class="text-slate-400"><b class="text-slate-200">Relatórios:</b> Conexão de fontes
+                                    de dados para eliminar
+                                    processos manuais de copiar/colar.</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="text-cyan-500">></span>
+                                <span class="text-slate-400"><b class="text-slate-200">Integração:</b> Conectamos suas
+                                    ferramentas via API (Ex:
+                                    Site -> CRM).</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lab-card p-1 group">
+                    <div class="bg-slate-900/50 p-6 h-full">
+                        <h3 class="pixel-font text-2xl text-purple-400 mb-4 group-hover:animate-pulse">_MVP_SOB_MEDIDA
+                        </h3>
+                        <ul class="space-y-4 text-sm font-light">
+                            <li class="flex gap-2">
+                                <span class="text-purple-500">></span>
+                                <span class="text-slate-400"><b class="text-slate-200">Micro-Sistemas:</b> Gestão de
+                                    estoque, agendamentos ou
+                                    mini-CRM customizado.</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="text-purple-500">></span>
+                                <span class="text-slate-400"><b class="text-slate-200">Ferramentas Web:</b> Calculadoras
+                                    online e formulários
+                                    inteligentes.</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="text-purple-500">></span>
+                                <span class="text-slate-400"><b class="text-slate-200">Protótipos:</b> Transformação de
+                                    ideias em interfaces
+                                    clicáveis para validação rápida.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lab-card p-1 group">
+                    <div class="bg-slate-900/50 p-6 h-full">
+                        <h3 class="pixel-font text-2xl text-red-400 mb-4 group-hover:animate-pulse">_MÉDICO_DE_SOFTWARE
+                        </h3>
+                        <ul class="space-y-4 text-sm font-light">
+                            <li class="flex gap-2">
+                                <span class="text-red-500">></span>
+                                <span class="text-slate-400"><b class="text-slate-200">Performance:</b> Identificação de
+                                    gargalos e otimização
+                                    de sistemas lentos.</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="text-red-500">></span>
+                                <span class="text-slate-400"><b class="text-slate-200">Refatoração:</b> "Limpeza" de
+                                    código para facilitar
+                                    manutenção futura.</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="text-red-500">></span>
+                                <span class="text-slate-400"><b class="text-slate-200">Bug Fixing:</b> Resolução direta
+                                    de erros críticos em
+                                    sistemas existentes.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lab-card p-1 group">
+                    <div class="bg-slate-900/50 p-6 h-full">
+                        <h3 class="pixel-font text-2xl text-cyan-400 mb-0 group-hover:animate-pulse">
+                            _CONSULTORIA_ESTRATÉGICA
+                        </h3>
+                        <h3 class="pixel-font text-2xl text-cyan-400 mt-0 mb-4 group-hover:animate-pulse">
+                            _EM_TECNOLOGIA
+                        </h3>
+                        <ul class="space-y-4 text-sm font-light">
+                            <li class="flex gap-2">
+                                <span class="text-cyan-500">></span>
+                                <span class="text-slate-400">Usamos nossa experiência para mapear necessidades,
+                                    identificar gargalos, sugerir
+                                    as melhores arquiteturas e te guiar na tomada de decisões tecnológicas.
+                                </b>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="text-cyan-500">></span>
+                                <span class="text-slate-400"><b class="text-slate-200">Podemos atuar como um Líder
+                                        Técnico orientando o
+                                        projeto.</span>
+                                </b>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lab-card p-1 group">
+                    <div class="bg-slate-900/50 p-6 h-full">
+                        <h3 class="pixel-font text-2xl  text-purple-400  mb-0 group-hover:animate-pulse">
+                            _DESENVOLVIMENTO_DE
+                        </h3>
+                        <h3 class="pixel-font text-2xl  text-purple-400  mt-0 mb-4 group-hover:animate-pulse">
+                            _SOLUÇÕES_INTELIGENTES
+                        </h3>
+                        <ul class="space-y-4 text-sm font-light">
+                            <li class="flex gap-2">
+                                <span class="text-purple-500">></span>
+                                <span class="text-slate-400">Aqui colocamos a mão na massa com Desenvolvimento Frontend e Backend (em C#, Java, .NET, TypeScript, etc.), criando sistemas personalizados, mini-automatizações, APIs e integrações.</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="text-purple-500">></span>
+                                <span class="text-slate-400"><b class="text-slate-200">Transformamos a sua ideia em código funcional.</b></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lab-card p-1 group">
+                    <div class="bg-slate-900/50 p-6 h-full">
+                        <h3 class="pixel-font text-2xl text-red-400 mb-0 group-hover:animate-pulse">_OTIMIZAÇÃO_E_ESPECIALIZAÇÃO
+                        </h3>
+                         <h3 class="pixel-font text-2xl text-red-400 mb-4 group-hover:animate-pulse">_EM_DADOS/INFRAESTRUTURA
+                        </h3>
+                        <ul class="space-y-4 text-sm font-light">
+                            <li class="flex gap-2">
+                                <span class="text-red-500">></span>
+                                <span class="text-slate-400">Nossa experiência em DevOps (automatizando deploys, otimizando infra), Banco de Dados (otimização de consultas, modelagem, segurança de dados em SQL Server, Oracle) e análise de performance.</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="text-red-500">></span>
+                                <span class="text-slate-400"><b class="text-slate-200">É nosso serviço de “refinamento” e “resolução de problemas complexos”.</b></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="mt-20">
+            <div class="lab-card bg-slate-800/30 p-8 border-dashed">
+                <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+                    <a href="https://wa.me/5511943264263"
+                        class="lab-card px-8 py-3 bg-emerald-500/10 border-emerald-500 text-emerald-400 pixel-font text-xl hover:bg-emerald-500 hover:text-black transition-all">
+                        INICIAR_CONTATO_WHATSAPP
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<footer class="max-w-4xl mx-auto mt-20 pb-10">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-widest text-slate-600 border-t border-slate-800 pt-6 pixel-font">
+            <div>© 2026 TOFEPO - ALL RIGHTS RESERVED</div>
+            <div class="bg-slate-800 px-2 py-1 text-slate-400 rounded">CNPJ: 60.376.074/0001-59</div>
+            <div class="flex gap-4">
+                <span>SYS_VER: 1.0.0-ALPHA</span>
+                <span class="text-green-900">SECURE_ACCESS</span>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
